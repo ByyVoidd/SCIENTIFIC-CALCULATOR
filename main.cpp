@@ -1,0 +1,103 @@
+#include <iostream>
+#define _USE_MATH_DEFINES
+#include <cmath>
+#include <iomanip>
+#include <limits>
+using namespace std;
+    
+    // KALKULATOR SCIENTIFIC
+int main() {
+
+    // KEPALA OUTPUT
+    cout << "======================================" << endl;
+    cout << "      KALKULATOR SCIENTIFIC" << endl;
+    cout << "======================================" << endl;
+
+    //INPUT DATA USER
+    int angka_1, angka_2, metode;
+    while (true) {
+        cout << "Masukkan angka pertama: ";
+        if (cin >> angka_1) {
+            break; // Input valid, 
+        } else {
+            cout << "Input tidak valid. Silakan masukkan angka." << endl;
+            cin.clear(); // Reset state cin
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Buang input yang salah
+        }
+    }
+    
+    cout << "======================================" << endl;
+
+    while (true) {
+        cout << "Masukkan angka kedua: ";
+        if (cin >> angka_2) {
+            break; // Input valid, 
+        } else {
+            cout << "Input tidak valid. Silakan masukkan angka." << endl;
+            cin.clear(); // Reset state cin
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Buang input yang salah
+        }
+    }
+    cout << "======================================" << endl;
+
+    cout << "Pilih metode perhitungan: " << endl;
+
+    while(true) {
+        cout << "1. Penjumlahan" << endl;
+        cout << "2. Pengurangan" << endl;
+        cout << "3. Perkalian" << endl;
+        cout << "4. Pembagian" << endl;
+        cout << "5. Pangkat" << endl;
+        cout << "6. Akar Kuadrat" << endl;
+        cout << "7. Logaritma" << endl;
+        cout << "Masukkan pilihan (1-7): ";
+        
+        if (cin >> metode && metode >= 1 && metode <= 7) {
+            break; // Input valid
+        } else {
+            cout << "Input tidak valid. Silakan masukkan angka antara 1 hingga 7." << endl;
+            cin.clear(); // Reset state cin
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Buang input yang salah
+        }
+    }
+
+    // PERHITUNGAN BERDASARKAN METODE YANG DIPILIH
+    cout << "======================================" << endl;
+    switch (metode) {
+        case 1:
+            cout << "Hasil Penjumlahan: " << angka_1 + angka_2 << endl;
+            break;
+        case 2:
+            cout << "Hasil Pengurangan: " << angka_1 - angka_2 << endl;
+            break;
+        case 3:
+            cout << "Hasil Perkalian: " << angka_1 * angka_2 << endl;
+            break;
+        case 4:
+            if (angka_2 != 0) {
+                cout << "Hasil Pembagian: " << static_cast<double>(angka_1) / angka_2 << endl;
+            } else {
+                cout << "Error: Pembagian oleh nol tidak diperbolehkan." << endl;
+            }
+            break;
+        case 5:
+            cout << "Hasil Pangkat: " << pow(angka_1, angka_2) << endl;
+            break;
+        case 6:
+            if (angka_1 >= 0) {
+                cout << "Hasil Akar Kuadrat: " << sqrt(angka_1) << endl;
+            } else {
+                cout << "Error: Akar kuadrat dari bilangan negatif tidak diperbolehkan." << endl;
+            }
+            break;
+        case 7:
+            if (angka_1 > 0) {
+                cout << "Hasil Logaritma: " << log10(angka_1) << endl;
+            } else {
+                cout << "Error: Logaritma hanya dapat dihitung untuk bilangan positif." << endl;
+            }
+            break;
+    }
+
+    return 0;
+}
