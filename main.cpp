@@ -12,9 +12,11 @@ int main() {
     cout << "======================================" << endl;
     cout << "      KALKULATOR SCIENTIFIC" << endl;
     cout << "======================================" << endl;
+while (true) {
+    double angka_1, angka_2;
+    int metode;
 
     //INPUT DATA USER
-    int angka_1, angka_2, metode;
     while (true) {
         cout << "Masukkan angka pertama: ";
         if (cin >> angka_1) {
@@ -43,6 +45,7 @@ int main() {
     cout << "Pilih metode perhitungan: " << endl;
 
     while(true) {
+        cout << "0. keluar" << endl;
         cout << "1. Penjumlahan" << endl;
         cout << "2. Pengurangan" << endl;
         cout << "3. Perkalian" << endl;
@@ -50,15 +53,28 @@ int main() {
         cout << "5. Pangkat" << endl;
         cout << "6. Akar Kuadrat" << endl;
         cout << "7. Logaritma" << endl;
-        cout << "Masukkan pilihan (1-7): ";
+        cout << "Masukkan pilihan (0-7): ";
         
-        if (cin >> metode && metode >= 1 && metode <= 7) {
-            break; // Input valid
-        } else {
-            cout << "Input tidak valid. Silakan masukkan angka antara 1 hingga 7." << endl;
-            cin.clear(); // Reset state cin
-            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Buang input yang salah
-        }
+    if (cin >> metode) {                   
+    if (metode == 0) {                 
+        cout << "Keluar dari program." << endl;
+        return 0;
+    } 
+    else if (metode >= 1 && metode <= 7) {  
+        break;
+    } 
+    else {                            
+        cout << "Input tidak valid. Silakan masukkan angka antara 0 hingga 7." << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+}
+
+    else {                               
+    cout << "Input tidak valid. Silakan masukkan angka." << endl;
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
     }
 
     // PERHITUNGAN BERDASARKAN METODE YANG DIPILIH
@@ -98,6 +114,7 @@ int main() {
             }
             break;
     }
+}
 
-    return 0;
+    return 0;  
 }
