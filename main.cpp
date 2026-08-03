@@ -1,5 +1,4 @@
 #include <iostream>
-#define _USE_MATH_DEFINES
 #include <cmath>
 #include <iomanip>
 #include <limits>
@@ -44,6 +43,7 @@ while (true) {
 
     cout << "Pilih metode perhitungan: " << endl;
 
+    // MENU PILIHAN OPERASI
     while(true) {
         cout << "0. keluar" << endl;
         cout << "1. Penjumlahan" << endl;
@@ -55,6 +55,7 @@ while (true) {
         cout << "7. Logaritma" << endl;
         cout << "Masukkan pilihan (0-7): ";
         
+    // VALIDASI INPUT PILIHAN OPERASI
     if (cin >> metode) {                   
     if (metode == 0) {                 
         cout << "Keluar dari program." << endl;
@@ -69,7 +70,6 @@ while (true) {
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 }
-
     else {                               
     cout << "Input tidak valid. Silakan masukkan angka." << endl;
     cin.clear();
@@ -118,3 +118,5 @@ while (true) {
 
     return 0;  
 }
+
+//FINISH -> 3 AGUSTUS 2026
